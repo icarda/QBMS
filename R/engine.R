@@ -28,8 +28,9 @@ engine_post_process <- function(results, engine, func_name) {
     results$data <- results$data[results$data$studies_no > 0,]
   }
   
-  if (engine == "breedbase" & func_name == "get_study_data") {
-    results$data <- results$data[-1, ]
+  if (engine == "breedbase" && func_name == "get_study_data" &&
+      identical(qbms_globals$config$brapi_ver, "v1") && !is.null(dim(results$data))) {
+    results$data <- results$data[-1, , drop = FALSE]
   }
 
   if (engine == "breedbase" & func_name == "list_studies") {
